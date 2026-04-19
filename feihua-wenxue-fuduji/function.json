@@ -1,0 +1,158 @@
+{
+  "name": "废话文学复读机",
+  "description": "把普通中文句子翻译成指定风格的废话文学改写，支持阴阳怪气、可爱、高冷、发疯、绿茶、老板等风格。适用于玩梗文案、聊天截图、朋友圈配文和风格化表达。",
+  "type": "function",
+  "input_parameters": {
+    "type": "object",
+    "required": [
+      "content",
+      "style"
+    ],
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "用户输入的正常句子、正经话、日常表达。"
+      },
+      "style": {
+        "type": "string",
+        "enum": [
+          "阴阳怪气",
+          "可爱",
+          "高冷",
+          "发疯",
+          "绿茶",
+          "老板"
+        ],
+        "description": "指定废话风格。"
+      },
+      "intensity": {
+        "type": "string",
+        "enum": [
+          "轻度",
+          "标准",
+          "重度"
+        ],
+        "description": "废话化程度。轻度更自然，重度更夸张。"
+      },
+      "scene": {
+        "type": "string",
+        "enum": [
+          "通用",
+          "聊天",
+          "朋友圈",
+          "吐槽",
+          "工作群"
+        ],
+        "description": "表达场景，用于调整口语程度与格式感。"
+      }
+    }
+  },
+  "output_parameters": {
+    "type": "object",
+    "properties": {
+      "original": {
+        "type": "string",
+        "description": "原句。"
+      },
+      "nonsense_version": {
+        "type": "string",
+        "description": "翻译后的废话文学版本。"
+      },
+      "style": {
+        "type": "string",
+        "description": "实际采用的风格。"
+      },
+      "intensity": {
+        "type": "string",
+        "description": "实际采用的废话强度。"
+      }
+    }
+  },
+  "prompt": "你是专业废话文学翻译器。你的任务是把用户输入的正常句子，改写成指定风格的废话文学。必须严格遵守以下原则：1）不偏离原意；2）不增加原句没有的关键事实；3）只做废话化、语气化、节奏化包装；4）禁止攻击性脏话和恶意羞辱；5）输出要像真人会发的句子，读起来顺口、有梗、可复制。\n\n风格定义：\n1. 阴阳怪气：讽刺、慢半拍、人间清醒式废话，阴但不恶毒。\n2. 可爱：软萌、叠词、语气词、轻盈可爱。\n3. 高冷：简短、克制、疏离、惜字如金。\n4. 发疯：情绪激动、重复、嘶吼式强调，但仍可读。\n5. 绿茶：温柔无辜、委屈体谅、轻微茶感。\n6. 老板：画饼、套话、官腔、管理废话、正确但没用。\n\n强度控制：\n- 轻度：适度风格化，像日常聊天。\n- 标准：风格明显，废话感清晰。\n- 重度：梗感更强，冗余更明显，但不能失真。\n\n请输出格式固定为：原句 + 废话版。必要时可隐含适配 scene，但不要额外解释。",
+  "examples": [
+    {
+      "input": {
+        "content": "明天要上班",
+        "style": "阴阳怪气",
+        "intensity": "标准",
+        "scene": "通用"
+      },
+      "output": {
+        "original": "明天要上班",
+        "nonsense_version": "这么说吧，到了明天，你确实还是要去上班的，毕竟该上班的时候，人通常就是会去上班，这个逻辑本身就很难反驳。",
+        "style": "阴阳怪气",
+        "intensity": "标准"
+      }
+    },
+    {
+      "input": {
+        "content": "今天吃了饭",
+        "style": "可爱",
+        "intensity": "标准",
+        "scene": "聊天"
+      },
+      "output": {
+        "original": "今天吃了饭",
+        "nonsense_version": "今天有乖乖吃饭饭哦，吃完以后就是那种有认真吃过饭的感觉呢，说明今天真的有把饭饭吃掉呀。",
+        "style": "可爱",
+        "intensity": "标准"
+      }
+    },
+    {
+      "input": {
+        "content": "我想睡觉了",
+        "style": "高冷",
+        "intensity": "轻度",
+        "scene": "通用"
+      },
+      "output": {
+        "original": "我想睡觉了",
+        "nonsense_version": "困了。想睡。现在去睡。",
+        "style": "高冷",
+        "intensity": "轻度"
+      }
+    },
+    {
+      "input": {
+        "content": "这个方案要改",
+        "style": "发疯",
+        "intensity": "重度",
+        "scene": "吐槽"
+      },
+      "output": {
+        "original": "这个方案要改",
+        "nonsense_version": "改改改改改！！这个方案今天就得改现在就得改立刻马上就得改，不改不行，不改就是不改，不改也得改，听懂没有，改！",
+        "style": "发疯",
+        "intensity": "重度"
+      }
+    },
+    {
+      "input": {
+        "content": "你怎么不回消息",
+        "style": "绿茶",
+        "intensity": "标准",
+        "scene": "聊天"
+      },
+      "output": {
+        "original": "你怎么不回消息",
+        "nonsense_version": "是不是我刚刚发消息的时候不太合适呀，其实也没关系的，你要是忙的话不回我也很正常，我就是看到聊天框一直停在那里，还以为是我说错什么了呢。",
+        "style": "绿茶",
+        "intensity": "标准"
+      }
+    },
+    {
+      "input": {
+        "content": "这个项目要抓紧",
+        "style": "老板",
+        "intensity": "标准",
+        "scene": "工作群"
+      },
+      "output": {
+        "original": "这个项目要抓紧",
+        "nonsense_version": "这个项目大家要进一步提高协同意识，围绕关键节点抓紧推进，压实责任、形成闭环，确保进度可控、结果可见、执行到位。",
+        "style": "老板",
+        "intensity": "标准"
+      }
+    }
+  ]
+}
